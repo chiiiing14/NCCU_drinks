@@ -1,121 +1,809 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>政大今日手搖飲心理測驗 🧋</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-            color: #1a202c;
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-        }
-        .quiz-box {
-            max-width: 650px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.96);
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
-            padding: 36px;
-            margin-top: 24px;
-            box-sizing: border-box;
-        }
-        .progress-track { width: 100%; height: 8px; background: #edf2f7; border-radius: 10px; overflow: hidden; margin-bottom: 24px; }
-        .progress-bar { height: 100%; background: linear-gradient(90deg, #4299e1, #667eea); width: 0%; transition: width 0.35s ease; }
-        .q-badge { display: inline-block; background: #ebf8ff; color: #2b6cb0; font-weight: 800; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
-        .q-title { font-size: 1.4rem; font-weight: 800; line-height: 1.45; margin: 0 0 24px 0; }
-        .options-wrap { display: flex; flex-direction: column; gap: 12px; }
-        .opt-card {
-            background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 16px 20px;
-            text-align: left; font-size: 1.05rem; font-weight: 500; color: #1a202c; cursor: pointer;
-            transition: all 0.2s ease; display: flex; align-items: center; gap: 14px;
-        }
-        .opt-card:hover { border-color: #4299e1; background: #ebf8ff; transform: translateY(-2px); }
-        .opt-icon { font-size: 1.5rem; }
-        .btn-start {
-            background: linear-gradient(90deg, #3182ce, #5a67d8); color: white; border: none; padding: 16px 32px;
-            border-radius: 12px; font-size: 1.15rem; font-weight: 700; cursor: pointer; width: 100%;
-        }
-        .btn-back { background: none; border: 1px solid #cbd5e0; padding: 8px 16px; border-radius: 8px; color: #4a5568; cursor: pointer; font-size: 0.9rem; }
-        .result-banner { background: linear-gradient(135deg, #2b6cb0 0%, #5a67d8 100%); color: white; padding: 28px 24px; border-radius: 16px; text-align: center; margin-bottom: 24px; }
-        .result-sub { font-size: 0.85rem; background: rgba(255,255,255,0.2); padding: 4px 14px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
-        .result-persona { font-size: 1.65rem; font-weight: 800; margin: 6px 0 10px 0; }
-        .result-desc { font-size: 0.95rem; line-height: 1.6; margin: 0; }
-        .store-item { border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 16px; background: #fff; cursor: pointer; position: relative; transition: all 0.2s; }
-        .store-item:hover { border-color: #4299e1; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
-        .badge-rank { position: absolute; top: -11px; left: 16px; background: #dd6b20; color: white; font-size: 0.8rem; font-weight: 700; padding: 3px 12px; border-radius: 12px; }
-        .drink-box { background: #fffaf0; border: 1px solid #feebc8; color: #7b341e; padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; margin-top: 10px; }
-        .reason-box { background: #f0fff4; color: #22543d; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; margin-top: 8px; }
-        .hidden { display: none; }
-        .modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); justify-content: center; align-items: center; z-index: 999; }
-        .modal-card { background: white; padding: 24px; border-radius: 14px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative; }
-        .modal-x { position: absolute; top: 14px; right: 18px; font-size: 1.6rem; border: none; background: none; cursor: pointer; }
-        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
-        th, td { border-bottom: 1px solid #e2e8f0; padding: 8px; text-align: left; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政大今日手搖飲心理測驗</title>
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+  color: #1a202c;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.quiz-box {
+  max-width: 650px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  padding: 36px;
+  margin-top: 24px;
+  box-sizing: border-box;
+}
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: #edf2f7;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4299e1, #667eea);
+  width: 0%;
+  transition: width 0.35s ease;
+}
+.q-badge {
+  display: inline-block;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.q-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.45;
+  margin: 0 0 24px 0;
+}
+.options-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.opt-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #1a202c;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.opt-card:hover {
+  border-color: #4299e1;
+  background: #ebf8ff;
+  transform: translateY(-2px);
+}
+.opt-icon { font-size: 1.5rem; }
+.btn-start {
+  background: linear-gradient(90deg, #3182ce, #5a67d8);
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+.btn-back {
+  background: none;
+  border: 1px solid #cbd5e0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: #4a5568;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.result-banner {
+  background: linear-gradient(135deg, #2b6cb0 0%, #5a67d8 100%);
+  color: white;
+  padding: 28px 24px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.result-sub {
+  font-size: 0.85rem;
+  background: rgba(255,255,255,0.2);
+  padding: 4px 14px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.result-persona {
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin: 6px 0 10px 0;
+}
+.result-desc { font-size: 0.95rem; line-height: 1.6; margin: 0; }
+.store-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+}
+.store-item:hover {
+  border-color: #4299e1;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+.badge-rank {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  background: #dd6b20;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 12px;
+}
+.drink-box {
+  background: #fffaf0;
+  border: 1px solid #feebc8;
+  color: #7b341e;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  margin-top: 10px;
+}
+.reason-box {
+  background: #f0fff4;
+  color: #22543d;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-top: 8px;
+}
+.hidden { display: none; }
+.modal-bg {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.55);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+.modal-card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+}
+.modal-x {
+  position: absolute;
+  top: 14px; right: 18px;
+  font-size: 1.6rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+th, td { border-bottom: 1px solid #e2e8f0; padding: 8px; text-align: left; }
+</style>
 </head>
 <body>
 
 <div class="quiz-box">
-    <div id="view-start" style="text-align: center; padding: 16px 0;">
-        <div style="font-size: 3.8rem; margin-bottom: 10px;">🧋✨</div>
-        <h1 style="margin: 0 0 12px 0; font-size: 1.75rem;">政大人的今日命定手搖飲測驗</h1>
-        <p style="color: #4a5568; line-height: 1.65; margin-bottom: 28px;">
-            選擇障礙發作？回答 5 個政大日常情境題，<br>
-            從<strong>五十嵐、得正、清心福全、龍角</strong> 208 款真實菜單中，<br>
-            測出你的今日飲品人格與專屬推薦清單！
-        </p>
-        <button class="btn-start" onclick="startQuiz()">開始心理測驗 ➔</button>
-    </div>
+  <div id="view-start" style="text-align: center; padding: 16px 0;">
+    <div style="font-size: 3.8rem; margin-bottom: 10px;">🧋✨</div>
+    <h1 style="margin: 0 0 12px 0; font-size: 1.75rem;">政大人的今日命定手搖飲測驗</h1>
+    <p style="color: #4a5568; line-height: 1.65; margin-bottom: 28px;">
+      選擇障礙發作？回答 5 個政大日常情境題，<br>
+      從<strong>五十嵐、得正、清心福全、龍角</strong> 208 款真實菜單中，<br>
+      測出你的今日飲品人格與專屬推薦清單！
+    </p>
+    <button class="btn-start" id="btn-start-quiz">開始心理測驗 ➔</button>
+  </div>
 
-    <div id="view-quiz" class="hidden">
-        <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
-        <div class="q-badge" id="q-badge">QUESTION 1 OF 5</div>
-        <h2 class="q-title" id="q-title"></h2>
-        <div class="options-wrap" id="options-wrap"></div>
-        <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center;">
-            <button class="btn-back" id="btn-back" onclick="goBack()">← 上一題</button>
-            <span style="font-size: 0.82rem; color: #718096;">點擊選項自動跳下一題</span>
-        </div>
+  <div id="view-quiz" class="hidden">
+    <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="q-badge" id="q-badge">QUESTION 1 OF 5</div>
+    <h2 class="q-title" id="q-title"></h2>
+    <div class="options-wrap" id="options-wrap"></div>
+    <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center;">
+      <button class="btn-back" id="btn-back">← 上一題</button>
+      <span style="font-size: 0.82rem; color: #718096;">點擊選項自動跳下一題</span>
     </div>
+  </div>
 
-    <div id="view-result" class="hidden">
-        <div class="result-banner">
-            <div class="result-sub">你的今日手搖飲靈魂診斷</div>
-            <div class="result-persona" id="res-persona"></div>
-            <p class="result-desc" id="res-desc"></p>
-        </div>
-        <h3 style="margin: 0 0 16px 0; font-size: 1.1rem;">🎯 最適合你的政大周邊店家（點擊查看完整菜單）：</h3>
-        <div id="res-stores"></div>
-        <button class="btn-back" style="width: 100%; padding: 12px; margin-top: 10px; font-weight: 700;" onclick="restart()">🔄 再測一次</button>
+  <div id="view-result" class="hidden">
+    <div class="result-banner">
+      <div class="result-sub">你的今日手搖飲靈魂診斷</div>
+      <div class="result-persona" id="res-persona"></div>
+      <p class="result-desc" id="res-desc"></p>
     </div>
+    <h3 style="margin: 0 0 16px 0; font-size: 1.1rem;">🎯 最適合你的政大周邊店家（點擊查看完整菜單）：</h3>
+    <div id="res-stores"></div>
+    <button class="btn-back" id="btn-restart" style="width: 100%; padding: 12px; margin-top: 10px; font-weight: 700;">🔄 再測一次</button>
+  </div>
 </div>
 
-<div id="menu-modal" class="modal-bg" onclick="closeModal()">
-    <div class="modal-card" onclick="event.stopPropagation()">
-        <button class="modal-x" onclick="closeModal()">&times;</button>
-        <h2 id="m-name" style="margin: 0 0 8px 0;"></h2>
-        <p id="m-info" style="margin: 0 0 12px 0; color: #4a5568; font-size: 0.92rem;"></p>
-        <a id="m-map" href="#" target="_blank" style="display:inline-block; background:#38a169; color:white; padding:6px 14px; border-radius:8px; text-decoration:none; font-size:0.88rem; font-weight:600;">📍 開啟 Google Maps 導航</a>
-        <h4 style="margin: 16px 0 6px 0; border-top: 1px solid #e2e8f0; padding-top: 12px;">📋 2026 北區完整價目表</h4>
-        <table>
-            <thead><tr><th>系列</th><th>飲品名稱</th><th>中杯</th><th>大杯</th><th>備註</th></tr></thead>
-            <tbody id="m-tbody"></tbody>
-        </table>
-    </div>
+<div id="menu-modal" class="modal-bg">
+  <div class="modal-card" id="modal-card">
+    <button class="modal-x" id="btn-close-modal">&times;</button>
+    <h2 id="m-name" style="margin: 0 0 8px 0;"></h2>
+    <p id="m-info" style="margin: 0 0 12px 0; color: #4a5568; font-size: 0.92rem;"></p>
+    <a id="m-map" href="#" target="_blank" style="display:inline-block; background:#38a169; color:white; padding:6px 14px; border-radius:8px; text-decoration:none; font-size:0.88rem; font-weight:600;">📍 開啟 Google Maps 導航</a>
+    <h4 style="margin: 16px 0 6px 0; border-top: 1px solid #e2e8f0; padding-top: 12px;">📋 2026 北區完整價目表</h4>
+    <table>
+      <thead><tr><th>系列</th><th>飲品名稱</th><th>中杯</th><th>大杯</th><th>備註</th></tr></thead>
+      <tbody id="m-tbody"></tbody>
+    </table>
+  </div>
 </div>
 
 <script>
-    // 政大校門口中心座標
-    const NCCU_LAT = 24.9875;
-    const NCCU_LON = 121.5760;
+const NCCU_LAT = 24.9875;
+const NCCU_LON = 121.5760;
 
-    // 內建 2026 北區四大連鎖手搖飲完整菜單資料（共 208 款飲品）
-    const STORES_DATA = [{"store_id":"50lan","name":"50嵐 政大店","address":"台北市文山區指南路二段47號","latitude":24.9883,"longitude":121.5762,"rating":4.3,"review_count":320,"category":"純茶與經典奶茶","tags":["無糖友善","珍珠有料","鮮奶系列","無咖啡因"],"google_maps_url":"https://www.google.com/maps/search/?api=1&query=50嵐+政大店","menu":[{"series":"找好茶","drink_name":"阿薩姆紅茶","price_m":35,"price_l":40,"note":"經典純茶"},{"series":"找好茶","drink_name":"茉莉綠茶","price_m":35,"price_l":40,"note":"經典純茶"},{"series":"找好茶","drink_name":"四季春青茶","price_m":35,"price_l":40,"note":"經典純茶"},{"series":"找好茶","drink_name":"黃金烏龍","price_m":35,"price_l":40,"note":"經典純茶"},{"series":"找好茶","drink_name":"檸檬綠","price_m":50,"price_l":60,"note":""},{"series":"找好茶","drink_name":"檸檬紅","price_m":50,"price_l":60,"note":""},{"series":"找好茶","drink_name":"梅の綠","price_m":50,"price_l":60,"note":""},{"series":"找好茶","drink_name":"8冰綠","price_m":50,"price_l":60,"note":"金桔+梅子+綠茶"},{"series":"找好茶","drink_name":"桔子綠","price_m":50,"price_l":60,"note":""},{"series":"找好茶","drink_name":"養樂多綠","price_m":50,"price_l":60,"note":"人氣推薦"},{"series":"找好茶","drink_name":"鮮柚綠","price_m":60,"price_l":75,"note":"季節限定"},{"series":"找好茶","drink_name":"旺來紅","price_m":50,"price_l":60,"note":""},{"series":"找好茶","drink_name":"旺來綠","price_m":50,"price_l":60,"note":""},{"series":"找好茶","drink_name":"柚子紅 / 綠 / 青 / 烏龍","price_m":50,"price_l":60,"note":"韓國柚子醬基底"},{"series":"找好茶","drink_name":"麵茶紅 / 綠 / 青 / 烏龍","price_m":50,"price_l":60,"note":"北區特色復古風味"},{"series":"找奶茶","drink_name":"奶茶","price_m":50,"price_l":60,"note":""},{"series":"找奶茶","drink_name":"奶綠","price_m":50,"price_l":60,"note":""},{"series":"找奶茶","drink_name":"四季奶青","price_m":50,"price_l":60,"note":""},{"series":"找奶茶","drink_name":"黃金烏龍奶","price_m":50,"price_l":60,"note":""},{"series":"找奶茶","drink_name":"紅茶瑪奇朵","price_m":50,"price_l":60,"note":"經典奶蓋"},{"series":"找奶茶","drink_name":"綠茶瑪奇朵","price_m":50,"price_l":60,"note":"經典奶蓋"},{"series":"找奶茶","drink_name":"四季瑪奇朵","price_m":50,"price_l":60,"note":"經典奶蓋"},{"series":"找奶茶","drink_name":"烏龍瑪奇朵","price_m":50,"price_l":60,"note":"經典奶蓋"},{"series":"找奶茶","drink_name":"阿華田","price_m":50,"price_l":60,"note":""},{"series":"找奶茶","drink_name":"麵茶奶茶 / 奶綠 / 四季奶青 / 烏龍奶","price_m":60,"price_l":75,"note":"北區限定"},{"series":"找口感","drink_name":"波霸紅 / 綠 / 青 / 烏龍","price_m":40,"price_l":50,"note":"波霸烏龍僅大杯$50"},{"series":"找口感","drink_name":"珍珠紅 / 綠 / 青 / 烏龍","price_m":40,"price_l":50,"note":""},{"series":"找口感","drink_name":"波霸奶茶 / 奶綠","price_m":50,"price_l":60,"note":"人氣招牌"},{"series":"找口感","drink_name":"珍珠奶茶","price_m":50,"price_l":60,"note":""},{"series":"找口感","drink_name":"椰果奶茶","price_m":50,"price_l":60,"note":""},{"series":"找口感","drink_name":"布丁紅 / 綠 / 青 / 黃金烏龍","price_m":50,"price_l":60,"note":"統一布丁"},{"series":"找口感","drink_name":"布丁奶茶 / 奶綠 / 奶青 / 烏龍奶茶","price_m":60,"price_l":75,"note":"統一布丁"},{"series":"找口感","drink_name":"四季春珍波椰","price_m":40,"price_l":50,"note":"1號招牌（珍珠+波霸+椰果）"},{"series":"找拿鐵","drink_name":"紅茶拿鐵","price_m":60,"price_l":75,"note":"鮮奶茶系列"},{"series":"找拿鐵","drink_name":"綠茶拿鐵","price_m":60,"price_l":75,"note":""},{"series":"找拿鐵","drink_name":"四季拿鐵","price_m":60,"price_l":75,"note":""},{"series":"找拿鐵","drink_name":"黃金烏龍拿鐵","price_m":60,"price_l":75,"note":""},{"series":"找拿鐵","drink_name":"重焙烏龍拿鐵","price_m":60,"price_l":75,"note":"北區人氣款"},{"series":"找拿鐵","drink_name":"阿華田拿鐵","price_m":60,"price_l":75,"note":""},{"series":"找拿鐵","drink_name":"波霸鮮奶 / 珍珠鮮奶","price_m":70,"price_l":85,"note":"純鮮奶無茶底"},{"series":"找拿鐵","drink_name":"麵茶紅茶 / 綠茶 / 四季 / 烏龍拿鐵","price_m":65,"price_l":80,"note":"北區限定"},{"series":"找拿鐵","drink_name":"冰淇淋麵茶系列拿鐵","price_m":70,"price_l":85,"note":"北區限定"},{"series":"找新鮮","drink_name":"8冰茶","price_m":50,"price_l":60,"note":"無咖啡因"},{"series":"找新鮮","drink_name":"柚子茶","price_m":50,"price_l":60,"note":"無咖啡因"},{"series":"找新鮮","drink_name":"檸檬汁","price_m":55,"price_l":65,"note":"無咖啡因"},{"series":"找新鮮","drink_name":"金桔檸檬","price_m":55,"price_l":65,"note":"無咖啡因"},{"series":"找新鮮","drink_name":"檸檬梅汁","price_m":60,"price_l":75,"note":"無咖啡因"},{"series":"找新鮮","drink_name":"鮮柚汁","price_m":60,"price_l":75,"note":"無咖啡因"},{"series":"找新鮮","drink_name":"檸檬養樂多","price_m":65,"price_l":80,"note":""},{"series":"找新鮮","drink_name":"葡萄柚多多","price_m":65,"price_l":80,"note":""},{"series":"找冰淇淋","drink_name":"冰淇淋紅茶 / 綠茶 / 青茶 / 烏龍","price_m":50,"price_l":60,"note":"香草冰淇淋"},{"series":"找冰淇淋","drink_name":"芒果紅 / 綠 / 青 / 烏龍","price_m":50,"price_l":60,"note":""},{"series":"找冰淇淋","drink_name":"荔枝紅 / 綠 / 青 / 烏龍","price_m":50,"price_l":60,"note":""},{"series":"店長推薦","drink_name":"微檸檬綠","price_m":45,"price_l":55,"note":""},{"series":"店長推薦","drink_name":"旺來綠+椰果","price_m":50,"price_l":60,"note":""},{"series":"店長推薦","drink_name":"荔枝烏龍+珍珠","price_m":50,"price_l":60,"note":""},{"series":"店長推薦","drink_name":"冰淇淋重焙烏龍","price_m":75,"price_l":90,"note":""}]},{"store_id":"dejeng","name":"得正#政大計畫","address":"台北市文山區指南路二段55號","latitude":24.9885,"longitude":121.5764,"rating":4.5,"review_count":210,"category":"烏龍茶與芝士奶蓋","tags":["無糖友善","芝士奶蓋","水果","無咖啡因"],"google_maps_url":"https://www.google.com/maps/search/?api=1&query=得正+政大計畫","menu":[{"series":"Original TEA 原茶","drink_name":"紅茶","price_m":30,"price_l":35,"note":"2026調漲後北區價"},{"series":"Original TEA 原茶","drink_name":"綠茶","price_m":30,"price_l":35,"note":"2026調漲後北區價"},{"series":"Original TEA 原茶","drink_name":"春烏龍","price_m":30,"price_l":35,"note":"招牌清香烏龍"},{"series":"Original TEA 原茶","drink_name":"輕烏龍","price_m":30,"price_l":35,"note":"中度發酵清焙"},{"series":"Original TEA 原茶","drink_name":"焙烏龍","price_m":30,"price_l":35,"note":"重焙炭香烏龍"},{"series":"Original TEA 原茶","drink_name":"緋烏龍","price_m":35,"price_l":40,"note":"常態回歸・紅烏龍基底"},{"series":"Original TEA 原茶","drink_name":"白毫烏龍","price_m":45,"price_l":null,"note":"東方美人茶蜜香・限中杯"},{"series":"Original TEA 原茶","drink_name":"陳皮烏龍","price_m":45,"price_l":null,"note":"2026春季新品・限中杯"},{"series":"Classic MILK TEA 奶茶","drink_name":"奶茶","price_m":45,"price_l":50,"note":""},{"series":"Classic MILK TEA 奶茶","drink_name":"焙烏龍奶茶","price_m":45,"price_l":50,"note":"招牌推薦"},{"series":"Classic MILK TEA 奶茶","drink_name":"珍珠奶茶","price_m":55,"price_l":60,"note":""},{"series":"Classic MILK TEA 奶茶","drink_name":"黃金珍珠奶綠","price_m":55,"price_l":60,"note":"人氣推薦"},{"series":"Classic MILK TEA 奶茶","drink_name":"陳皮烏龍奶茶","price_m":55,"price_l":60,"note":"2026新品"},{"series":"Classic MILK TEA 奶茶","drink_name":"烘吉奶茶","price_m":60,"price_l":null,"note":"靜岡焙茶・限中杯"},{"series":"Fresh MILK 鮮奶","drink_name":"紅茶鮮奶","price_m":55,"price_l":65,"note":""},{"series":"Fresh MILK 鮮奶","drink_name":"輕烏龍鮮奶","price_m":55,"price_l":65,"note":"推薦加焙烏龍茶凍+10"},{"series":"Fresh MILK 鮮奶","drink_name":"焙烏龍鮮奶","price_m":55,"price_l":65,"note":""},{"series":"Fresh MILK 鮮奶","drink_name":"緋烏龍鮮奶","price_m":60,"price_l":70,"note":""},{"series":"Fresh MILK 鮮奶","drink_name":"白毫烏龍鮮奶","price_m":65,"price_l":null,"note":"限中杯"},{"series":"Fresh MILK 鮮奶","drink_name":"陳皮烏龍鮮奶","price_m":65,"price_l":null,"note":"限中杯"},{"series":"Fresh MILK 鮮奶","drink_name":"烘吉鮮奶","price_m":80,"price_l":null,"note":"限中杯"},{"series":"Double FRUIT 果茶","drink_name":"檸檬春烏龍","price_m":60,"price_l":70,"note":"2026調漲後北區價"},{"series":"Double FRUIT 果茶","drink_name":"青梅春烏龍","price_m":60,"price_l":70,"note":"2026調漲後北區價"},{"series":"Double FRUIT 果茶","drink_name":"優酪春烏龍","price_m":60,"price_l":70,"note":"人氣TOP1・葡萄柚乳酸"},{"series":"Double FRUIT 果茶","drink_name":"雙柚金烏龍","price_m":60,"price_l":70,"note":""},{"series":"Double FRUIT 果茶","drink_name":"甘蔗春烏龍","price_m":65,"price_l":75,"note":"天然甘蔗原汁"},{"series":"Double FRUIT 果茶","drink_name":"香橙春烏龍","price_m":60,"price_l":70,"note":""},{"series":"Double FRUIT 果茶","drink_name":"蜜桃白毫烏龍","price_m":55,"price_l":65,"note":""},{"series":"Cheese MILK FOAM 芝士奶蓋","drink_name":"芝士奶蓋春烏龍","price_m":50,"price_l":60,"note":"經典鹹甜奶蓋"},{"series":"Cheese MILK FOAM 芝士奶蓋","drink_name":"芝士奶蓋焙烏龍","price_m":50,"price_l":60,"note":"招牌必點"},{"series":"Cheese MILK FOAM 芝士奶蓋","drink_name":"芝士奶蓋緋烏龍","price_m":55,"price_l":65,"note":""},{"series":"Cheese MILK FOAM 芝士奶蓋","drink_name":"芝士奶蓋阿華田","price_m":60,"price_l":70,"note":""},{"series":"Cheese MILK FOAM 芝士奶蓋","drink_name":"芝士奶蓋烘吉茶","price_m":60,"price_l":70,"note":""},{"series":"Green Rooibos 無咖啡因","drink_name":"金粹蕎麥綠寶","price_m":50,"price_l":60,"note":"南非綠國寶茶・無咖啡因"},{"series":"Green Rooibos 無咖啡因","drink_name":"馥莓蕎麥綠寶","price_m":55,"price_l":65,"note":"草莓果香・無咖啡因"},{"series":"Green Rooibos 無咖啡因","drink_name":"青檸甘蔗蕎麥綠寶","price_m":55,"price_l":65,"note":"無咖啡因"},{"series":"季節限定","drink_name":"蜜蘋苦瓜綠","price_m":60,"price_l":70,"note":"夏季限定"},{"series":"季節限定","drink_name":"蜜蘋苦瓜奶綠","price_m":65,"price_l":75,"note":"夏季限定"},{"series":"季節限定","drink_name":"蜜蘋苦瓜綠茶鮮奶","price_m":75,"price_l":85,"note":"夏季限定"}]},{"store_id":"chingshin","name":"清心福全 政大店","address":"台北市文山區指南路二段31號","latitude":24.9879,"longitude":121.5759,"rating":4.1,"review_count":230,"category":"果茶與特調","tags":["無糖友善","水果","珍珠有料","無咖啡因"],"google_maps_url":"https://www.google.com/maps/search/?api=1&query=清心福全+政大店","menu":[{"series":"茗品系列","drink_name":"烏龍綠茶","price_m":30,"price_l":35,"note":"清心首創第一名招牌"},{"series":"茗品系列","drink_name":"特級綠茶","price_m":30,"price_l":35,"note":""},{"series":"茗品系列","drink_name":"錫蘭紅茶","price_m":30,"price_l":35,"note":""},{"series":"茗品系列","drink_name":"極品菁茶","price_m":30,"price_l":35,"note":""},{"series":"茗品系列","drink_name":"原鄉四季","price_m":30,"price_l":35,"note":""},{"series":"茗品系列","drink_name":"特選普洱","price_m":30,"price_l":35,"note":""},{"series":"茗品系列","drink_name":"嚴選高山茶","price_m":30,"price_l":35,"note":""},{"series":"茗品系列","drink_name":"綠+紅（特級綠茶+錫蘭紅茶）","price_m":30,"price_l":35,"note":"Threads爆紅喝法"},{"series":"奶茶系列","drink_name":"錫蘭奶紅","price_m":50,"price_l":60,"note":""},{"series":"奶茶系列","drink_name":"烏龍奶茶","price_m":50,"price_l":60,"note":""},{"series":"奶茶系列","drink_name":"特級奶綠","price_m":50,"price_l":60,"note":""},{"series":"奶茶系列","drink_name":"珍珠奶茶 / 波霸奶茶","price_m":50,"price_l":60,"note":"經典人氣"},{"series":"奶茶系列","drink_name":"仙草凍奶茶","price_m":50,"price_l":60,"note":""},{"series":"奶茶系列","drink_name":"椰果奶茶","price_m":50,"price_l":60,"note":""},{"series":"奶茶系列","drink_name":"茶凍奶綠","price_m":null,"price_l":60,"note":"僅大杯"},{"series":"奶茶系列","drink_name":"相思紅豆奶茶","price_m":60,"price_l":70,"note":""},{"series":"奶茶系列","drink_name":"琥珀黑糖奶茶","price_m":55,"price_l":65,"note":""},{"series":"奶茶系列","drink_name":"醇蜜普洱奶","price_m":60,"price_l":75,"note":""},{"series":"鮮奶/拿鐵系列","drink_name":"鮮奶茶（紅茶拿鐵）","price_m":55,"price_l":70,"note":"崙背/瑞穗鮮乳"},{"series":"鮮奶/拿鐵系列","drink_name":"珍珠鮮奶茶 / 粉圓鮮奶茶","price_m":55,"price_l":70,"note":""},{"series":"鮮奶/拿鐵系列","drink_name":"鮮奶冬瓜","price_m":55,"price_l":70,"note":""},{"series":"鮮奶/拿鐵系列","drink_name":"隱藏版（珍珠蜂蜜鮮奶普洱）","price_m":55,"price_l":75,"note":"超人氣隱藏版"},{"series":"鮮奶/拿鐵系列","drink_name":"茉綠茶凍拿鐵","price_m":65,"price_l":80,"note":""},{"series":"鮮奶/拿鐵系列","drink_name":"珍珠芝麻拿鐵","price_m":65,"price_l":80,"note":""},{"series":"鮮奶/拿鐵系列","drink_name":"雙凍拿鐵（茉綠茶凍+仙草凍）","price_m":null,"price_l":85,"note":"僅大杯"},{"series":"鮮奶/拿鐵系列","drink_name":"珍珠琥珀黑糖鮮奶","price_m":70,"price_l":85,"note":""},{"series":"鮮奶/拿鐵系列","drink_name":"相思紅豆鮮奶茶","price_m":70,"price_l":85,"note":""},{"series":"鮮奶/拿鐵系列","drink_name":"頂級可可拿鐵","price_m":75,"price_l":90,"note":""},{"series":"特調系列","drink_name":"蜜茶（龍眼花蜜）","price_m":40,"price_l":45,"note":"無咖啡因"},{"series":"特調系列","drink_name":"梅子綠茶","price_m":45,"price_l":55,"note":""},{"series":"特調系列","drink_name":"蜂蜜烏龍 / 蜂蜜綠茶","price_m":45,"price_l":55,"note":""},{"series":"特調系列","drink_name":"濃情巧克力","price_m":45,"price_l":55,"note":""},{"series":"特調系列","drink_name":"咖啡奶茶","price_m":45,"price_l":55,"note":""},{"series":"特調系列","drink_name":"情人茶（梅子+檸檬+綠茶）","price_m":50,"price_l":65,"note":""},{"series":"特調系列","drink_name":"荔枝紅茶","price_m":null,"price_l":60,"note":"僅大杯"},{"series":"特調系列","drink_name":"頂級可可","price_m":55,"price_l":70,"note":""},{"series":"特調系列","drink_name":"蜜桃凍紅茶","price_m":null,"price_l":75,"note":"2026新品・僅大杯"},{"series":"優多/果醋系列","drink_name":"優多綠茶","price_m":45,"price_l":55,"note":"招牌乳酸飲"},{"series":"優多/果醋系列","drink_name":"優多多多","price_m":45,"price_l":55,"note":""},{"series":"優多/果醋系列","drink_name":"優多百香果綠茶","price_m":50,"price_l":65,"note":""},{"series":"優多/果醋系列","drink_name":"紅心芭樂優多","price_m":60,"price_l":75,"note":""},{"series":"優多/果醋系列","drink_name":"優多莓莓","price_m":null,"price_l":85,"note":"僅大杯"},{"series":"優多/果醋系列","drink_name":"蘋果醋","price_m":45,"price_l":55,"note":""},{"series":"優多/果醋系列","drink_name":"蘋果醋紅茶","price_m":50,"price_l":60,"note":""},{"series":"優多/果醋系列","drink_name":"蜂蜜蘋果醋","price_m":50,"price_l":65,"note":""},{"series":"優多/果醋系列","drink_name":"藍莓醋","price_m":50,"price_l":60,"note":""},{"series":"優多/果醋系列","drink_name":"蜂蜜藍莓醋","price_m":55,"price_l":70,"note":""},{"series":"優多/果醋系列","drink_name":"蘆薈藍莓醋 / 荔枝蘋果醋","price_m":null,"price_l":75,"note":"僅大杯"},{"series":"季節鮮果系列","drink_name":"檸檬紅茶 / 檸檬綠茶","price_m":50,"price_l":65,"note":""},{"series":"季節鮮果系列","drink_name":"金桔檸檬 / 桔茶","price_m":55,"price_l":70,"note":""},{"series":"季節鮮果系列","drink_name":"蘆薈蜂蜜檸檬","price_m":70,"price_l":90,"note":""},{"series":"季節鮮果系列","drink_name":"厚雪紅心芭樂奶蓋","price_m":null,"price_l":90,"note":"2026新品・僅大杯"},{"series":"冬瓜/百香果系列","drink_name":"冬瓜菁茶","price_m":null,"price_l":45,"note":"僅大杯"},{"series":"冬瓜/百香果系列","drink_name":"冬瓜檸檬 / 百香果綠茶","price_m":null,"price_l":60,"note":"僅大杯"},{"series":"冬瓜/百香果系列","drink_name":"雙Q百香果綠茶","price_m":null,"price_l":70,"note":"僅大杯"},{"series":"冰淇淋/冬季/機能","drink_name":"冰淇淋紅茶","price_m":45,"price_l":55,"note":""},{"series":"冰淇淋/冬季/機能","drink_name":"冰淇淋奶茶","price_m":50,"price_l":70,"note":""},{"series":"冰淇淋/冬季/機能","drink_name":"紅茶三兄弟（珍珠+冰淇淋+布丁）","price_m":null,"price_l":70,"note":"僅大杯"},{"series":"冰淇淋/冬季/機能","drink_name":"桂圓茶 / 薑薑好茶","price_m":45,"price_l":55,"note":"冬季熱飲"},{"series":"冰淇淋/冬季/機能","drink_name":"薑薑奶茶","price_m":55,"price_l":70,"note":"冬季熱飲"},{"series":"冰淇淋/冬季/機能","drink_name":"桂圓鮮奶茶","price_m":65,"price_l":80,"note":"冬季熱飲"},{"series":"冰淇淋/冬季/機能","drink_name":"益生菌纖維綠 / 紅","price_m":60,"price_l":65,"note":"機能限定"},{"series":"冰淇淋/冬季/機能","drink_name":"益生菌纖維奶茶","price_m":80,"price_l":90,"note":"機能限定"}]},{"store_id":"dragonhorn","name":"龍角 Dragon Horn 政大店","address":"台北市文山區指南路二段25號","latitude":24.9877,"longitude":121.5758,"rating":4.5,"review_count":160,"category":"職人鮮奶與咖啡","tags":["珍珠有料","鮮奶系列","咖啡","無咖啡因"],"google_maps_url":"
-    
+const STORES_DATA = [
+  {
+    store_id: "50lan",
+    name: "50嵐 政大店",
+    address: "台北市文山區指南路二段47號",
+    latitude: 24.9883,
+    longitude: 121.5762,
+    rating: 4.3,
+    review_count: 320,
+    category: "純茶與經典奶茶",
+    tags: ["無糖友善", "珍珠有料", "鮮奶系列", "無咖啡因"],
+    google_maps_url: "https://www.google.com/maps/search/?api=1&query=50嵐+政大店",
+    menu: [
+      ["找好茶","阿薩姆紅茶",35,40,"經典純茶"],
+      ["找好茶","茉莉綠茶",35,40,"經典純茶"],
+      ["找好茶","四季春青茶",35,40,"經典純茶"],
+      ["找好茶","黃金烏龍",35,40,"經典純茶"],
+      ["找好茶","檸檬綠",50,60,""],
+      ["找好茶","檸檬紅",50,60,""],
+      ["找好茶","梅の綠",50,60,""],
+      ["找好茶","8冰綠",50,60,"金桔+梅子+綠茶"],
+      ["找好茶","桔子綠",50,60,""],
+      ["找好茶","養樂多綠",50,60,"人氣推薦"],
+      ["找好茶","鮮柚綠",60,75,"季節限定"],
+      ["找好茶","旺來紅",50,60,""],
+      ["找好茶","旺來綠",50,60,""],
+      ["找好茶","柚子紅/綠/青/烏龍",50,60,"韓國柚子醬基底"],
+      ["找好茶","麵茶紅/綠/青/烏龍",50,60,"北區特色復古風味"],
+      ["找奶茶","奶茶",50,60,""],
+      ["找奶茶","奶綠",50,60,""],
+      ["找奶茶","四季奶青",50,60,""],
+      ["找奶茶","黃金烏龍奶",50,60,""],
+      ["找奶茶","紅茶瑪奇朵",50,60,"經典奶蓋"],
+      ["找奶茶","綠茶瑪奇朵",50,60,"經典奶蓋"],
+      ["找奶茶","四季瑪奇朵",50,60,"經典奶蓋"],
+      ["找奶茶","烏龍瑪奇朵",50,60,"經典奶蓋"],
+      ["找奶茶","阿華田",50,60,""],
+      ["找奶茶","麵茶奶茶/奶綠/四季奶青/烏龍奶",60,75,"北區限定"],
+      ["找口感","波霸紅/綠/青/烏龍",40,50,"波霸烏龍僅大杯$50"],
+      ["找口感","珍珠紅/綠/青/烏龍",40,50,""],
+      ["找口感","波霸奶茶/奶綠",50,60,"人氣招牌"],
+      ["找口感","珍珠奶茶",50,60,""],
+      ["找口感","椰果奶茶",50,60,""],
+      ["找口感","布丁紅/綠/青/黃金烏龍",50,60,"統一布丁"],
+      ["找口感","布丁奶茶/奶綠/奶青/烏龍奶茶",60,75,"統一布丁"],
+      ["找口感","四季春珍波椰",40,50,"1號招牌（珍珠+波霸+椰果）"],
+      ["找拿鐵","紅茶拿鐵",60,75,"鮮奶茶系列"],
+      ["找拿鐵","綠茶拿鐵",60,75,""],
+      ["找拿鐵","四季拿鐵",60,75,""],
+      ["找拿鐵","黃金烏龍拿鐵",60,75,""],
+      ["找拿鐵","重焙烏龍拿鐵",60,75,"北區人氣款"],
+      ["找拿鐵","阿華田拿鐵",60,75,""],
+      ["找拿鐵","波霸鮮奶/珍珠鮮奶",70,85,"純鮮奶無茶底"],
+      ["找拿鐵","麵茶紅茶/綠茶/四季/烏龍拿鐵",65,80,"北區限定"],
+      ["找拿鐵","冰淇淋麵茶系列拿鐵",70,85,"北區限定"],
+      ["找新鮮","8冰茶",50,60,"無咖啡因"],
+      ["找新鮮","柚子茶",50,60,"無咖啡因"],
+      ["找新鮮","檸檬汁",55,65,"無咖啡因"],
+      ["找新鮮","金桔檸檬",55,65,"無咖啡因"],
+      ["找新鮮","檸檬梅汁",60,75,"無咖啡因"],
+      ["找新鮮","鮮柚汁",60,75,"無咖啡因"],
+      ["找新鮮","檸檬養樂多",65,80,""],
+      ["找新鮮","葡萄柚多多",65,80,""],
+      ["找冰淇淋","冰淇淋紅茶/綠茶/青茶/烏龍",50,60,"香草冰淇淋"],
+      ["找冰淇淋","芒果紅/綠/青/烏龍",50,60,""],
+      ["找冰淇淋","荔枝紅/綠/青/烏龍",50,60,""],
+      ["店長推薦","微檸檬綠",45,55,""],
+      ["店長推薦","旺來綠+椰果",50,60,""],
+      ["店長推薦","荔枝烏龍+珍珠",50,60,""],
+      ["店長推薦","冰淇淋重焙烏龍",75,90,""]
+    ]
+  },
+  {
+    store_id: "dejeng",
+    name: "得正#政大計畫",
+    address: "台北市文山區指南路二段55號",
+    latitude: 24.9885,
+    longitude: 121.5764,
+    rating: 4.5,
+    review_count: 210,
+    category: "烏龍茶與芝士奶蓋",
+    tags: ["無糖友善", "芝士奶蓋", "水果", "無咖啡因"],
+    google_maps_url: "https://www.google.com/maps/search/?api=1&query=得正+政大計畫",
+    menu: [
+      ["Original TEA 原茶","紅茶",30,35,"2026調漲後北區價"],
+      ["Original TEA 原茶","綠茶",30,35,"2026調漲後北區價"],
+      ["Original TEA 原茶","春烏龍",30,35,"招牌清香烏龍"],
+      ["Original TEA 原茶","輕烏龍",30,35,"中度發酵清焙"],
+      ["Original TEA 原茶","焙烏龍",30,35,"重焙炭香烏龍"],
+      ["Original TEA 原茶","緋烏龍",35,40,"常態回歸・紅烏龍基底"],
+      ["Original TEA 原茶","白毫烏龍",45,null,"東方美人茶蜜香・限中杯"],
+      ["Original TEA 原茶","陳皮烏龍",45,null,"2026春季新品・限中杯"],
+      ["Classic MILK TEA 奶茶","奶茶",45,50,""],
+      ["Classic MILK TEA 奶茶","焙烏龍奶茶",45,50,"招牌推薦"],
+      ["Classic MILK TEA 奶茶","珍珠奶茶",55,60,""],
+      ["Classic MILK TEA 奶茶","黃金珍珠奶綠",55,60,"人氣推薦"],
+      ["Classic MILK TEA 奶茶","陳皮烏龍奶茶",55,60,"2026新品"],
+      ["Classic MILK TEA 奶茶","烘吉奶茶",60,null,"靜岡焙茶・限中杯"],
+      ["Fresh MILK 鮮奶","紅茶鮮奶",55,65,""],
+      ["Fresh MILK 鮮奶","輕烏龍鮮奶",55,65,"推薦加焙烏龍茶凍+10"],
+      ["Fresh MILK 鮮奶","焙烏龍鮮奶",55,65,""],
+      ["Fresh MILK 鮮奶","緋烏龍鮮奶",60,70,""],
+      ["Fresh MILK 鮮奶","白毫烏龍鮮奶",65,null,"限中杯"],
+      ["Fresh MILK 鮮奶","陳皮烏龍鮮奶",65,null,"限中杯"],
+      ["Fresh MILK 鮮奶","烘吉鮮奶",80,null,"限中杯"],
+      ["Double FRUIT 果茶","檸檬春烏龍",60,70,"2026調漲後北區價"],
+      ["Double FRUIT 果茶","青梅春烏龍",60,70,"2026調漲後北區價"],
+      ["Double FRUIT 果茶","優酪春烏龍",60,70,"人氣TOP1・葡萄柚乳酸"],
+      ["Double FRUIT 果茶","雙柚金烏龍",60,70,""],
+      ["Double FRUIT 果茶","甘蔗春烏龍",65,75,"天然甘蔗原汁"],
+      ["Double FRUIT 果茶","香橙春烏龍",60,70,""],
+      ["Double FRUIT 果茶","蜜桃白毫烏龍",55,65,""],
+      ["Cheese MILK FOAM 芝士奶蓋","芝士奶蓋春烏龍",50,60,"經典鹹甜奶蓋"],
+      ["Cheese MILK FOAM 芝士奶蓋","芝士奶蓋焙烏龍",50,60,"招牌必點"],
+      ["Cheese MILK FOAM 芝士奶蓋","芝士奶蓋緋烏龍",55,65,""],
+      ["Cheese MILK FOAM 芝士奶蓋","芝士奶蓋阿華田",60,70,""],
+      ["Cheese MILK FOAM 芝士奶蓋","芝士奶蓋烘吉茶",60,70,""],
+      ["Green Rooibos 無咖啡因","金粹蕎麥綠寶",50,60,"南非綠國寶茶・無咖啡因"],
+      ["Green Rooibos 無咖啡因","馥莓蕎麥綠寶",55,65,"草莓果香・無咖啡因"],
+      ["Green Rooibos 無咖啡因","青檸甘蔗蕎麥綠寶",55,65,"無咖啡因"],
+      ["季節限定","蜜蘋苦瓜綠",60,70,"夏季限定"],
+      ["季節限定","蜜蘋苦瓜奶綠",65,75,"夏季限定"],
+      ["季節限定","蜜蘋苦瓜綠茶鮮奶",75,85,"夏季限定"]
+    ]
+  },
+  {
+    store_id: "chingshin",
+    name: "清心福全 政大店",
+    address: "台北市文山區指南路二段31號",
+    latitude: 24.9879,
+    longitude: 121.5759,
+    rating: 4.1,
+    review_count: 230,
+    category: "果茶與特調",
+    tags: ["無糖友善", "水果", "珍珠有料", "無咖啡因"],
+    google_maps_url: "https://www.google.com/maps/search/?api=1&query=清心福全+政大店",
+    menu: [
+      ["茗品系列","烏龍綠茶",30,35,"清心首創第一名招牌"],
+      ["茗品系列","特級綠茶",30,35,""],
+      ["茗品系列","錫蘭紅茶",30,35,""],
+      ["茗品系列","極品菁茶",30,35,""],
+      ["茗品系列","原鄉四季",30,35,""],
+      ["茗品系列","特選普洱",30,35,""],
+      ["茗品系列","嚴選高山茶",30,35,""],
+      ["茗品系列","綠+紅（特級綠茶+錫蘭紅茶）",30,35,"Threads爆紅喝法"],
+      ["奶茶系列","錫蘭奶紅",50,60,""],
+      ["奶茶系列","烏龍奶茶",50,60,""],
+      ["奶茶系列","特級奶綠",50,60,""],
+      ["奶茶系列","珍珠奶茶 / 波霸奶茶",50,60,"經典人氣"],
+      ["奶茶系列","仙草凍奶茶",50,60,""],
+      ["奶茶系列","椰果奶茶",50,60,""],
+      ["奶茶系列","茶凍奶綠",null,60,"僅大杯"],
+      ["奶茶系列","相思紅豆奶茶",60,70,""],
+      ["奶茶系列","琥珀黑糖奶茶",55,65,""],
+      ["奶茶系列","醇蜜普洱奶",60,75,""],
+      ["鮮奶/拿鐵系列","鮮奶茶（紅茶拿鐵）",55,70,"崙背/瑞穗鮮乳"],
+      ["鮮奶/拿鐵系列","珍珠鮮奶茶 / 粉圓鮮奶茶",55,70,""],
+      ["鮮奶/拿鐵系列","鮮奶冬瓜",55,70,""],
+      ["鮮奶/拿鐵系列","隱藏版（珍珠蜂蜜鮮奶普洱）",55,75,"超人氣隱藏版"],
+      ["鮮奶/拿鐵系列","茉綠茶凍拿鐵",65,80,""],
+      ["鮮奶/拿鐵系列","珍珠芝麻拿鐵",65,80,""],
+      ["鮮奶/拿鐵系列","雙凍拿鐵（茉綠茶凍+仙草凍）",null,85,"僅大杯"],
+      ["鮮奶/拿鐵系列","珍珠琥珀黑糖鮮奶",70,85,""],
+      ["鮮奶/拿鐵系列","相思紅豆鮮奶茶",70,85,""],
+      ["鮮奶/拿鐵系列","頂級可可拿鐵",75,90,""],
+      ["特調系列","蜜茶（龍眼花蜜）",40,45,"無咖啡因"],
+      ["特調系列","梅子綠茶",45,55,""],
+      ["特調系列","蜂蜜烏龍 / 蜂蜜綠茶",45,55,""],
+      ["特調系列","濃情巧克力",45,55,""],
+      ["特調系列","咖啡奶茶",45,55,""],
+      ["特調系列","情人茶（梅子+檸檬+綠茶）",50,65,""],
+      ["特調系列","荔枝紅茶",null,60,"僅大杯"],
+      ["特調系列","頂級可可",55,70,""],
+      ["特調系列","蜜桃凍紅茶",null,75,"2026新品・僅大杯"],
+      ["優多/果醋系列","優多綠茶",45,55,"招牌乳酸飲"],
+      ["優多/果醋系列","優多多多",45,55,""],
+      ["優多/果醋系列","優多百香果綠茶",50,65,""],
+      ["優多/果醋系列","紅心芭樂優多",60,75,""],
+      ["優多/果醋系列","優多莓莓",null,85,"僅大杯"],
+      ["優多/果醋系列","蘋果醋",45,55,""],
+      ["優多/果醋系列","蘋果醋紅茶",50,60,""],
+      ["優多/果醋系列","蜂蜜蘋果醋",50,65,""],
+      ["優多/果醋系列","藍莓醋",50,60,""],
+      ["優多/果醋系列","蜂蜜藍莓醋",55,70,""],
+      ["優多/果醋系列","蘆薈藍莓醋 / 荔枝蘋果醋",null,75,"僅大杯"],
+      ["季節鮮果系列","檸檬紅茶 / 檸檬綠茶",50,65,""],
+      ["季節鮮果系列","金桔檸檬 / 桔茶",55,70,""],
+      ["季節鮮果系列","蘆薈蜂蜜檸檬",70,90,""],
+      ["季節鮮果系列","厚雪紅心芭樂奶蓋",null,90,"2026新品・僅大杯"],
+      ["冬瓜/百香果系列","冬瓜菁茶",null,45,"僅大杯"],
+      ["冬瓜/百香果系列","冬瓜檸檬 / 百香果綠茶",null,60,"僅大杯"],
+      ["冬瓜/百香果系列","雙Q百香果綠茶",null,70,"僅大杯"],
+      ["冰淇淋/冬季/機能","冰淇淋紅茶",45,55,""],
+      ["冰淇淋/冬季/機能","冰淇淋奶茶",50,70,""],
+      ["冰淇淋/冬季/機能","紅茶三兄弟（珍珠+冰淇淋+布丁）",null,70,"僅大杯"],
+      ["冰淇淋/冬季/機能","桂圓茶 / 薑薑好茶",45,55,"冬季熱飲"],
+      ["冰淇淋/冬季/機能","薑薑奶茶",55,70,"冬季熱飲"],
+      ["冰淇淋/冬季/機能","桂圓鮮奶茶",65,80,"冬季熱飲"],
+      ["冰淇淋/冬季/機能","益生菌纖維綠 / 紅",60,65,"機能限定"],
+      ["冰淇淋/冬季/機能","益生菌纖維奶茶",80,90,"機能限定"]
+    ]
+  },
+  {
+    store_id: "dragonhorn",
+    name: "龍角 Dragon Horn 政大店",
+    address: "台北市文山區指南路二段25號",
+    latitude: 24.9877,
+    longitude: 121.5758,
+    rating: 4.5,
+    review_count: 160,
+    category: "職人鮮奶與咖啡",
+    tags: ["珍珠有料", "鮮奶系列", "咖啡", "無咖啡因"],
+    google_maps_url: "https://www.google.com/maps/search/?api=1&query=龍角+政大店",
+    menu: [
+      ["好茶","龍涎紅茶",30,35,"斯里蘭卡烏瓦+肯亞拼配"],
+      ["好茶","香片綠茶",30,35,"天然茉莉花薰香"],
+      ["好茶","春燦桂花",35,40,"有機桂花薰香四季春・暢銷TOP"],
+      ["好茶","輕焙烏龍",35,40,"南投青心烏龍"],
+      ["好茶","焙籠觀音",35,40,"傳統包布炭焙工法"],
+      ["好茶","觀音紅茶",35,40,"鐵觀音+龍涎紅茶"],
+      ["好茶","冬瓜茶 / 桂香春露",35,40,"手熬冬瓜糖・甜度固定"],
+      ["好茶","靜岡原葉焙茶",40,45,"日本靜岡焙茶・低咖啡因"],
+      ["好茶","龍涎凍茶（咖啡凍）",45,50,"招牌手煮咖啡凍"],
+      ["好茶","龍角凍茶（桂花凍）",50,55,"招牌桂花茶凍・甜度固定"],
+      ["好厚奶（濃郁奶茶）","龍涎厚奶",45,55,"招牌炒焙紅茶厚奶"],
+      ["好厚奶（濃郁奶茶）","觀音烤奶",45,55,"炭焙鐵觀音奶茶"],
+      ["好厚奶（濃郁奶茶）","桂花春奶",45,55,"桂花四季春奶茶"],
+      ["好厚奶（濃郁奶茶）","香片奶綠",45,55,""],
+      ["好厚奶（濃郁奶茶）","蜜緗珍奶",50,60,""],
+      ["好厚奶（濃郁奶茶）","龍啡厚奶",50,60,"茶咖融合厚奶"],
+      ["好厚奶（濃郁奶茶）","龍涎凍奶（咖啡凍）",55,65,"厚奶+手工咖啡凍"],
+      ["好厚奶（濃郁奶茶）","珍芋觀音烤奶",55,65,"珍珠+小芋圓"],
+      ["好厚奶（濃郁奶茶）","小芋圓厚奶",60,70,"長年明星第一名"],
+      ["好醇奶（鮮奶系列）","龍涎鮮奶茶",55,65,"吉蒸牧場鮮奶・免費加珍珠或仙草凍"],
+      ["好醇奶（鮮奶系列）","香片鮮奶綠",55,65,"免費加珍珠或仙草凍"],
+      ["好醇奶（鮮奶系列）","仙草凍鮮奶",55,65,"純鮮奶+手工仙草凍"],
+      ["好醇奶（鮮奶系列）","仙草凍鮮奶茶",null,65,"僅大杯"],
+      ["好醇奶（鮮奶系列）","桂花鮮奶茶",60,70,"免費加珍珠或仙草凍"],
+      ["好醇奶（鮮奶系列）","老鐵鮮奶茶",60,70,"炭火鐵觀音鮮奶"],
+      ["好醇奶（鮮奶系列）","桂花凍鮮奶綠",65,75,"桂花茶凍+鮮奶綠"],
+      ["好醇奶（鮮奶系列）","龍啡鮮奶茶",65,75,"茶咖鮮奶"],
+      ["好醇奶（鮮奶系列）","重乳龍涎凍奶",60,65,"固定配料"],
+      ["好醇奶（鮮奶系列）","珍芋抹茶牛奶",60,65,"珍珠+小芋圓"],
+      ["好好睡（無咖啡因）","蜂蜜牛奶",50,60,"最低微糖・無咖啡因"],
+      ["好好睡（無咖啡因）","黑糖牛奶",null,60,"僅大杯・無咖啡因"],
+      ["好好睡（無咖啡因）","珍芋蜂蜜牛奶",55,65,"珍珠+小芋圓・無咖啡因"],
+      ["好好睡（無咖啡因）","桂花凍蜂蜜牛奶",60,65,"固定配料・無咖啡因"],
+      ["好好睡（無咖啡因）","咖啡凍黑糖牛奶",60,65,"固定配料"],
+      ["農產果茶","自釀醃梅綠",45,55,""],
+      ["農產果茶","冬瓜雷夢",50,55,"甜度固定"],
+      ["農產果茶","檸檬冰梅",50,55,"冰量固定"],
+      ["農產果茶","檸香春露",50,60,"桂花四季春+冬瓜+檸檬"],
+      ["農產果茶","紅柚烏龍",65,75,""],
+      ["農產果茶","橙柚青",65,75,"柳橙+葡萄柚+抹茶"],
+      ["農產果茶","盛夏果粒",65,75,"冰量固定"],
+      ["農產果茶","焙愛芒果茶",70,75,"季節限定"],
+      ["農產果茶","焙愛芒果鮮奶茶",80,85,"季節限定"],
+      ["好咖啡（S/M杯型）","自烘美式",45,55,"杯型為 S / M"],
+      ["好咖啡（S/M杯型）","厚奶咖啡",55,65,"杯型為 S / M"],
+      ["好咖啡（S/M杯型）","蜂覓咖啡",55,65,"蜂蜜美式・杯型 S / M"],
+      ["好咖啡（S/M杯型）","雷夢咖啡",60,70,"西西里檸檬咖啡・杯型 S / M"],
+      ["好咖啡（S/M杯型）","自烘咖啡拿鐵",70,85,"免費加仙草凍・杯型 S / M"],
+      ["好咖啡（S/M杯型）","黑金拿鐵",null,85,"珍珠or仙草凍・僅M杯"]
+    ]
+  }
+];
+
+const questions = [
+  {
+    text: "剛從山上百年樓衝下來，你現在對「走路買飲料」的容忍度是？",
+    options: [
+      { icon: "🦥", label: "腿已廢，校門口 150 公尺內解決，多走一步都算輸", params: { max_distance_km: 0.15 }, tag: "校門口地縛靈" },
+      { icon: "🚶", label: "指南路上順便逛一下，250 公尺內都算順路", params: { max_distance_km: 0.25 }, tag: "指南路散步家" },
+      { icon: "🏃", label: "只要好喝，走到指南路二段尾端也甘之如飴！", params: { max_distance_km: 1.0 }, tag: "手搖飲朝聖者" }
+    ]
+  },
+  {
+    text: "剛被教授點名或看到期末分組名單，你現在需要哪種口味拯救靈魂？",
+    options: [
+      { icon: "🍃", label: "無糖純茶！需要回甘茶香讓我冷靜思考人生", params: { preferences: ["無糖友善"] }, persona: ["茶韻哲學家", "在紛擾的報告與考試中，依然堅持純粹茶香與無糖清爽的清醒派。"] },
+      { icon: "🍋", label: "酸甜水果茶！用維他命 C 幫大腦重新開機", params: { preferences: ["水果"] }, persona: ["果漾活力派", "自帶陽光濾鏡，喜歡酸甜果香喚醒味蕾與好心情的行動派。"] },
+      { icon: "🧋", label: "珍珠、茶凍、小芋圓！我要瘋狂咀嚼發洩壓力", params: { preferences: ["珍珠有料"] }, persona: ["狂熱咀嚼控", "沒有配料的飲料就像沒有靈魂，靠嚼勁療癒一切疲憊的感官派。"] },
+      { icon: "🧀", label: "濃郁鮮奶茶或厚實芝士奶蓋，給心靈滿滿熱量抱抱", params: { preferences: ["鮮奶系列", "芝士奶蓋"] }, persona: ["濃厚系療癒師", "深諳「熱量即快樂」的真理，用醇厚奶香犒賞自己的享受派。"] }
+    ]
+  },
+  {
+    text: "今晚的熬夜指數有多高？",
+    options: [
+      { icon: "😴", label: "今晚要當乖寶寶早睡，絕對不能碰咖啡因！", params: { preferences: ["無咖啡因"] }, tag: "好眠守護者" },
+      { icon: "🔥", label: "今晚要跟報告決一死戰，給我咖啡或濃茶提神！", params: { preferences: ["咖啡"] }, tag: "總圖戰神" },
+      { icon: "😎", label: "體質百無禁忌，有沒有咖啡因都隨緣", params: {}, tag: "佛系飲茶人" }
+    ]
+  },
+  {
+    text: "偷看一眼銀行餘額，今天的消費哲學是？",
+    options: [
+      { icon: "🪙", label: "月底吃土警報！單杯 50 元以內是最後的尊嚴", params: { max_drink_price: 50 }, tag: "精算省錢王" },
+      { icon: "💵", label: "正常發揮，65 元左右的小確幸剛剛好", params: { max_drink_price: 65 }, tag: "務實生活家" },
+      { icon: "👑", label: "今天我最大！預算無上限，想喝什麼就點", params: {}, tag: "財富自由人" }
+    ]
+  },
+  {
+    text: "面對四家飲料店，你最後一秒會怎麼拍板定案？",
+    options: [
+      { icon: "⭐", label: "相信群眾智慧，只選 Google 4.3 星以上的高分名店", params: { min_rating: 4.3, sort: "recommend" }, tag: "口碑信賴者" },
+      { icon: "🤖", label: "綜合距離、評價跟口味契合度，交給大數據精準配對", params: { sort: "recommend" }, tag: "數據決策者" },
+      { icon: "⚡", label: "快渴死了別廢話，直接帶我去最近的那一家！", params: { sort: "distance" }, tag: "效率行動派" }
+    ]
+  }
+];
+
+let step = 0;
+let answers = [];
+
+function calculateDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371.0;
+  const toRad = deg => deg * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1000) / 1000;
+}
+
+function isCaffeineFree(m) {
+  const name = m[1];
+  const caffeineWords = ["紅茶","綠茶","烏龍","青茶","四季","觀音","普洱","抹茶","焙茶","咖啡","拿鐵","奶綠","奶紅","奶茶","瑪奇朵","阿華田"];
+  for (const w of caffeineWords) {
+    if (name.includes(w)) return false;
+  }
+  return true;
+}
+
+function computeRecommendations(opts) {
+  const { min_rating = null, max_distance_km = null, max_drink_price = null, preferences = [], sort = "recommend" } = opts;
+  const keywordMap = {
+    "無糖友善": ["紅茶","綠茶","烏龍","青茶","四季","觀音","普洱","蕎麥"],
+    "水果": ["檸檬","柚","果","梅","百香","芒果","芭樂","橙","荔枝","旺來"],
+    "芝士奶蓋": ["芝士","奶蓋","瑪奇朵"],
+    "珍珠有料": ["珍珠","波霸","芋圓","凍","椰果","布丁"],
+    "鮮奶系列": ["鮮奶","拿鐵","醇奶"],
+    "無咖啡因": ["無咖啡因","冬瓜","蜜茶","蕎麥","牛奶","檸檬汁","柚子茶"],
+    "咖啡": ["咖啡","美式","拿鐵"]
+  };
+  const noCaffeine = preferences.includes("無咖啡因");
+  const results = [];
+
+  for (const info of STORES_DATA) {
+    const dist = calculateDistance(NCCU_LAT, NCCU_LON, info.latitude, info.longitude);
+    if (min_rating !== null && info.rating < min_rating) continue;
+    if (max_distance_km !== null && dist > max_distance_km) continue;
+
+    const validDrinks = info.menu.filter(m => {
+      const pm = m[2], pl = m[3];
+      if (max_drink_price !== null) {
+        if (pl !== null && pl > max_drink_price) {
+          if (pm === null || pm > max_drink_price) return false;
+        } else if (pl === null && (pm === null || pm > max_drink_price)) {
+          return false;
+        }
+      }
+      if (noCaffeine && !isCaffeineFree(m)) return false;
+      return true;
+    });
+
+    if (validDrinks.length === 0) continue;
+
+    let searchKeywords = [];
+    for (const p of preferences) {
+      if (noCaffeine && p === "無糖友善") continue;
+      if (keywordMap[p]) searchKeywords.push(...keywordMap[p]);
+    }
+
+    const recDrinks = [];
+    for (const m of validDrinks) {
+      const fullText = `${m[0]} ${m[1]} ${m[4]}`;
+      if (searchKeywords.some(kw => fullText.includes(kw))) {
+        const priceStr = m[3] ? `L:$${m[3]}` : `M:$${m[2]}`;
+        const label = `${m[1]}(${priceStr})`;
+        if (!recDrinks.includes(label)) recDrinks.push(label);
+      }
+      if (recDrinks.length >= 3) break;
+    }
+
+    if (recDrinks.length === 0) {
+      for (const m of validDrinks.slice(0, 3)) {
+        const priceStr = m[3] ? `L:$${m[3]}` : `M:$${m[2]}`;
+        recDrinks.push(`${m[1]}(${priceStr})`);
+      }
+    }
+
+    const distScore = 1.0 / (1.0 + dist);
+    const ratingScore = info.rating / 5.0;
+    const matchedTags = preferences.filter(p => info.tags.includes(p));
+    const totalScore = preferences.length > 0
+      ? (0.35 * distScore) + (0.35 * ratingScore) + (0.30 * (matchedTags.length / preferences.length))
+      : (0.5 * distScore) + (0.5 * ratingScore);
+
+    const reasons = [];
+    if (matchedTags.length > 0) reasons.push(`符合(${matchedTags.join("、")})`);
+    if (dist <= 0.15) reasons.push("校門口步行 2 分鐘內");
+    if (info.rating >= 4.4) reasons.push("政大人高分推薦");
+
+    results.push({
+      ...info,
+      distance_km: dist,
+      recommended_drinks: recDrinks,
+      score: Math.round(totalScore * 1000) / 1000,
+      recommend_reason: reasons.length > 0 ? reasons.join("、") : "綜合條件均衡"
+    });
+  }
+
+  if (sort === "recommend") {
+    results.sort((a, b) => b.score - a.score);
+  } else {
+    results.sort((a, b) => a.distance_km - b.distance_km);
+  }
+  return results;
+}
+
+function renderStep() {
+  const q = questions[step];
+  document.getElementById("q-badge").innerText = `QUESTION ${step + 1} OF ${questions.length}`;
+  document.getElementById("q-title").innerText = q.text;
+  document.getElementById("progress-bar").style.width = `${((step + 1) / questions.length) * 100}%`;
+  document.getElementById("btn-back").style.visibility = step === 0 ? "hidden" : "visible";
+
+  const wrap = document.getElementById("options-wrap");
+  wrap.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-card";
+    btn.innerHTML = `<span class="opt-icon">${opt.icon}</span><span>${opt.label}</span>`;
+    btn.addEventListener("click", () => chooseOption(i));
+    wrap.appendChild(btn);
+  });
+}
+
+function chooseOption(idx) {
+  answers[step] = questions[step].options[idx];
+  if (step < questions.length - 1) {
+    step++;
+    renderStep();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("view-quiz").classList.add("hidden");
+  document.getElementById("view-result").classList.remove("hidden");
+
+  let prefs = [];
+  let max_distance_km = null;
+  let max_drink_price = null;
+  let min_rating = null;
+  let sort = "recommend";
+  let personaName = "全能手搖探索家";
+  let personaDesc = "懂得在預算與美味之間取得完美平衡的政大人。";
+
+  answers.forEach(a => {
+    if (a.persona) { personaName = a.persona[0]; personaDesc = a.persona[1]; }
+    if (a.params.max_distance_km) max_distance_km = a.params.max_distance_km;
+    if (a.params.max_drink_price) max_drink_price = a.params.max_drink_price;
+    if (a.params.min_rating) min_rating = a.params.min_rating;
+    if (a.params.sort) sort = a.params.sort;
+    if (a.params.preferences) prefs.push(...a.params.preferences);
+  });
+
+  prefs = [...new Set(prefs)];
+  document.getElementById("res-persona").innerText = `「${answers[0].tag} × ${personaName}」`;
+  document.getElementById("res-desc").innerText = personaDesc;
+
+  let stores = computeRecommendations({ min_rating, max_distance_km, max_drink_price, preferences: prefs, sort });
+  if (stores.length === 0) {
+    stores = computeRecommendations({ min_rating: null, max_distance_km: null, max_drink_price, preferences: prefs, sort });
+  }
+  renderStores(stores);
+}
+
+function renderStores(stores) {
+  const box = document.getElementById("res-stores");
+  box.innerHTML = "";
+  if (!stores || stores.length === 0) {
+    box.innerHTML = `<p style="text-align:center; color:#718096;">沒有符合這個預算的飲品，建議重新測驗放寬預算喔！</p>`;
+    return;
+  }
+  stores.forEach((s, idx) => {
+    const div = document.createElement("div");
+    div.className = "store-item";
+    div.addEventListener("click", () => openMenu(s.store_id));
+    const rankText = idx === 0 ? "🏆 命定第一名" : `推薦第 ${idx + 1} 名`;
+    const drinksHtml = s.recommended_drinks && s.recommended_drinks.length > 0
+      ? `<div class="drink-box">🍹 <strong>專屬推薦飲品：</strong>${s.recommended_drinks.join("、")}</div>` : "";
+    div.innerHTML = `
+      <span class="badge-rank">${rankText}（契合度 ${Math.round(s.score * 100)}%）</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+        <strong style="font-size:1.2rem;">${s.name}</strong>
+        <span style="color:#2b6cb0; font-weight:600; font-size:0.88rem;">${s.category}主打</span>
+      </div>
+      <div style="color:#4a5568; font-size:0.9rem; margin-top:6px;">
+        ⭐ <strong>${s.rating}</strong> (${s.review_count} 則) ｜ 🚶 距離政大校門口 <strong>${s.distance_km} 公里</strong>
+      </div>
+      ${drinksHtml}
+      <div class="reason-box">💡 <strong>推薦原因：</strong>${s.recommend_reason}</div>
+    `;
+    box.appendChild(div);
+  });
+}
+
+function openMenu(storeId) {
+  const s = STORES_DATA.find(item => item.store_id === storeId);
+  if (!s) return;
+  document.getElementById("m-name").innerText = s.name;
+  document.getElementById("m-info").innerText = `🏠 ${s.address} ｜ ⭐ ${s.rating}`;
+  document.getElementById("m-map").href = s.google_maps_url;
+  document.getElementById("m-tbody").innerHTML = s.menu.map(m => `
+    <tr>
+      <td>${m[0]}</td>
+      <td><strong>${m[1]}</strong></td>
+      <td>${m[2] ? "$" + m[2] : "-"}</td>
+      <td>${m[3] ? "$" + m[3] : "-"}</td>
+      <td style="color:#718096; font-size:0.82rem;">${m[4] || ""}</td>
+    </tr>
+  `).join("");
+  document.getElementById("menu-modal").style.display = "flex";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("btn-start-quiz").addEventListener("click", () => {
+    document.getElementById("view-start").classList.add("hidden");
+    document.getElementById("view-quiz").classList.remove("hidden");
+    step = 0;
+    answers = [];
+    renderStep();
+  });
+  document.getElementById("btn-back").addEventListener("click", () => {
+    if (step > 0) { step--; renderStep(); }
+  });
+  document.getElementById("btn-restart").addEventListener("click", () => {
+    document.getElementById("view-result").classList.add("hidden");
+    document.getElementById("view-start").classList.remove("hidden");
+  });
+  document.getElementById("btn-close-modal").addEventListener("click", () => {
+    document.getElementById("menu-modal").style.display = "none";
+  });
+  document.getElementById("menu-modal").addEventListener("click", () => {
+    document.getElementById("menu-modal").style.display = "none";
+  });
+  document.getElementById("modal-card").addEventListener("click", e => e.stopPropagation());
+});
+</script>
+</body>
+</html>
