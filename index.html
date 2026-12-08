@@ -5,18 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>政大今日手搖飲心理測驗 🧋</title>
     <style>
-        :root {
-            --primary: #3182ce;
-            --primary-dark: #2b6cb0;
-            --accent: #ed8936;
-            --bg: #f0f4f8;
-            --card-bg: #ffffff;
-            --text: #2d3748;
-        }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: linear-gradient(135deg, #ebf8ff 0%, #fefcbf 100%);
-            color: var(--text);
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            color: #1a202c;
             margin: 0;
             padding: 20px;
             min-height: 100vh;
@@ -24,482 +16,282 @@
             justify-content: center;
             align-items: flex-start;
         }
-        .quiz-container {
-            max-width: 680px;
+        .quiz-box {
+            max-width: 650px;
             width: 100%;
-            background: var(--card-bg);
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            padding: 32px;
-            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            padding: 36px;
+            margin-top: 24px;
             box-sizing: border-box;
         }
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: #e2e8f0;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 24px;
+        .progress-track { width: 100%; height: 8px; background: #edf2f7; border-radius: 10px; overflow: hidden; margin-bottom: 24px; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #4299e1, #667eea); width: 0%; transition: width 0.35s ease; }
+        .q-badge { display: inline-block; background: #ebf8ff; color: #2b6cb0; font-weight: 800; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
+        .q-title { font-size: 1.4rem; font-weight: 800; line-height: 1.45; margin: 0 0 24px 0; }
+        .options-wrap { display: flex; flex-direction: column; gap: 12px; }
+        .opt-card {
+            background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 16px 20px;
+            text-align: left; font-size: 1.05rem; font-weight: 500; color: #1a202c; cursor: pointer;
+            transition: all 0.2s ease; display: flex; align-items: center; gap: 14px;
         }
-        .progress-fill {
-            height: 100%;
-            background: var(--primary);
-            width: 0%;
-            transition: width 0.3s ease;
+        .opt-card:hover { border-color: #4299e1; background: #ebf8ff; transform: translateY(-2px); }
+        .opt-icon { font-size: 1.5rem; }
+        .btn-start {
+            background: linear-gradient(90deg, #3182ce, #5a67d8); color: white; border: none; padding: 16px 32px;
+            border-radius: 12px; font-size: 1.15rem; font-weight: 700; cursor: pointer; width: 100%;
         }
-        .step-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-        h1, h2 { margin-top: 0; color: #1a202c; }
-        .question-text {
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin-bottom: 24px;
-            line-height: 1.4;
-        }
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .option-btn {
-            background: #f7fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 16px 20px;
-            text-align: left;
-            font-size: 1.05rem;
-            color: var(--text);
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .option-btn:hover {
-            border-color: var(--primary);
-            background: #ebf8ff;
-            transform: translateX(4px);
-        }
-        .option-emoji { font-size: 1.4rem; }
-        .nav-footer {
-            margin-top: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .btn-secondary {
-            background: none;
-            border: 1px solid #cbd5e0;
-            padding: 8px 16px;
-            border-radius: 8px;
-            color: #4a5568;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-        .btn-secondary:hover { background: #edf2f7; }
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-        }
-        .btn-primary:hover { background: var(--primary-dark); }
-
-        /* 結果頁面樣式 */
-        .persona-card {
-            background: linear-gradient(135deg, #2b6cb0 0%, #4299e1 100%);
-            color: white;
-            padding: 24px;
-            border-radius: 14px;
-            margin-bottom: 24px;
-            text-align: center;
-        }
-        .persona-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-bottom: 8px;
-        }
-        .persona-title { font-size: 1.6rem; font-weight: 800; margin: 6px 0; }
-        .persona-desc { font-size: 0.95rem; opacity: 0.95; line-height: 1.5; margin: 0; }
-
-        .store-card {
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 16px;
-            background: #ffffff;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s;
-            position: relative;
-        }
-        .store-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
-        }
-        .rank-tag {
-            position: absolute;
-            top: -10px;
-            left: 16px;
-            background: var(--accent);
-            color: white;
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 12px;
-        }
-        .store-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 6px;
-            margin-bottom: 8px;
-        }
-        .store-name { font-size: 1.2rem; font-weight: 700; margin: 0; }
-        .store-meta { font-size: 0.9rem; color: #4a5568; line-height: 1.6; }
-        .drink-highlight {
-            background: #fffaf0;
-            border: 1px solid #feebc8;
-            color: #7b341e;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            margin-top: 10px;
-        }
-        .recommend-reason {
-            background: #f0fff4;
-            color: #22543d;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            margin-top: 8px;
-        }
+        .btn-back { background: none; border: 1px solid #cbd5e0; padding: 8px 16px; border-radius: 8px; color: #4a5568; cursor: pointer; font-size: 0.9rem; }
+        .result-banner { background: linear-gradient(135deg, #2b6cb0 0%, #5a67d8 100%); color: white; padding: 28px 24px; border-radius: 16px; text-align: center; margin-bottom: 24px; }
+        .result-sub { font-size: 0.85rem; background: rgba(255,255,255,0.2); padding: 4px 14px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+        .result-persona { font-size: 1.65rem; font-weight: 800; margin: 6px 0 10px 0; }
+        .result-desc { font-size: 0.95rem; line-height: 1.6; margin: 0; }
+        .store-item { border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 16px; background: #fff; cursor: pointer; position: relative; transition: all 0.2s; }
+        .store-item:hover { border-color: #4299e1; box-shadow: 0 8px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
+        .badge-rank { position: absolute; top: -11px; left: 16px; background: #dd6b20; color: white; font-size: 0.8rem; font-weight: 700; padding: 3px 12px; border-radius: 12px; }
+        .drink-box { background: #fffaf0; border: 1px solid #feebc8; color: #7b341e; padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; margin-top: 10px; }
+        .reason-box { background: #f0fff4; color: #22543d; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; margin-top: 8px; }
         .hidden { display: none; }
-
-        /* Modal 完整菜單 */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .modal-content {
-            background: white;
-            padding: 24px;
-            border-radius: 12px;
-            max-width: 600px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            position: relative;
-        }
-        .modal-close {
-            position: absolute;
-            top: 16px; right: 16px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            border: none;
-            background: none;
-        }
-        table.menu-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 12px;
-            font-size: 0.88rem;
-        }
-        table.menu-table th, table.menu-table td {
-            border-bottom: 1px solid #e2e8f0;
-            padding: 8px;
-            text-align: left;
-        }
+        .modal-bg { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); justify-content: center; align-items: center; z-index: 999; }
+        .modal-card { background: white; padding: 24px; border-radius: 14px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative; }
+        .modal-x { position: absolute; top: 14px; right: 18px; font-size: 1.6rem; border: none; background: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+        th, td { border-bottom: 1px solid #e2e8f0; padding: 8px; text-align: left; }
     </style>
 </head>
 <body>
 
-<div class="quiz-container">
-    <!-- 歡迎首頁 -->
-    <div id="start-screen" style="text-align: center; padding: 20px 0;">
-        <div style="font-size: 3.5rem; margin-bottom: 12px;">🧋🔮</div>
-        <h1>政大人的今日命定手搖飲測驗</h1>
-        <p style="color: #4a5568; line-height: 1.6; margin-bottom: 28px;">
-            下課不知道要喝哪一家？回答 5 個直覺小問題，<br>
-            幫你從政大周邊<strong>五十嵐、得正、清心福全、龍角</strong>的 208 款真實菜單中，<br>
-            測出你的今日飲品人格與最適合的店家！
+<div class="quiz-box">
+    <div id="view-start" style="text-align: center; padding: 16px 0;">
+        <div style="font-size: 3.8rem; margin-bottom: 10px;">🧋✨</div>
+        <h1 style="margin: 0 0 12px 0; font-size: 1.75rem;">政大人的今日命定手搖飲測驗</h1>
+        <p style="color: #4a5568; line-height: 1.65; margin-bottom: 28px;">
+            選擇障礙發作？回答 5 個政大日常情境題，<br>
+            從<strong>五十嵐、得正、清心福全、龍角</strong> 208 款真實菜單中，<br>
+            測出你的今日飲品人格與專屬推薦清單！
         </p>
-        <button class="btn-primary" onclick="startQuiz()">開始測驗（約 15 秒）</button>
+        <button class="btn-start" onclick="startQuiz()">開始心理測驗 ➔</button>
     </div>
 
-    <!-- 測驗題目區 -->
-    <div id="quiz-screen" class="hidden">
-        <div class="progress-bar">
-            <div class="progress-fill" id="progress-fill"></div>
-        </div>
-        <div class="step-label" id="step-label">QUESTION 1 / 5</div>
-        <div class="question-text" id="question-text"></div>
-        <div class="options-list" id="options-list"></div>
-        <div class="nav-footer">
-            <button class="btn-secondary" id="prev-btn" onclick="prevQuestion()">← 上一題</button>
-            <span style="font-size: 0.85rem; color: #718096;">點擊選項自動進入下一題</span>
+    <div id="view-quiz" class="hidden">
+        <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="q-badge" id="q-badge">QUESTION 1 OF 5</div>
+        <h2 class="q-title" id="q-title"></h2>
+        <div class="options-wrap" id="options-wrap"></div>
+        <div style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center;">
+            <button class="btn-back" id="btn-back" onclick="goBack()">← 上一題</button>
+            <span style="font-size: 0.82rem; color: #718096;">點擊選項自動跳下一題</span>
         </div>
     </div>
 
-    <!-- 測驗結果區 -->
-    <div id="result-screen" class="hidden">
-        <div class="persona-card">
-            <div class="persona-badge">你的今日手搖飲人格</div>
-            <div class="persona-title" id="persona-title"></div>
-            <p class="persona-desc" id="persona-desc"></p>
+    <div id="view-result" class="hidden">
+        <div class="result-banner">
+            <div class="result-sub">你的今日手搖飲靈魂診斷</div>
+            <div class="result-persona" id="res-persona"></div>
+            <p class="result-desc" id="res-desc"></p>
         </div>
-
-        <h3 style="margin-bottom: 16px;">🎯 為你精準推薦的政大店家（點擊可看完整價目表）：</h3>
-        <div id="result-list"></div>
-
-        <button class="btn-secondary" style="width: 100%; padding: 12px; margin-top: 12px; font-weight: 600;" onclick="restartQuiz()">
-            🔄 重新測驗一次
-        </button>
+        <h3 style="margin: 0 0 16px 0; font-size: 1.1rem;">🎯 最適合你的政大周邊店家（點擊查看完整菜單）：</h3>
+        <div id="res-stores"></div>
+        <button class="btn-back" style="width: 100%; padding: 12px; margin-top: 10px; font-weight: 700;" onclick="restart()">🔄 再測一次</button>
     </div>
 </div>
 
-<!-- 完整菜單 Modal -->
-<div id="detail-modal" class="modal-overlay" onclick="closeModal()">
-    <div class="modal-content" onclick="event.stopPropagation()">
-        <button class="modal-close" onclick="closeModal()">&times;</button>
-        <h2 id="modal-title" style="margin-top:0;"></h2>
-        <p id="modal-address" style="margin:4px 0;"></p>
-        <p id="modal-stats" style="margin:4px 0;"></p>
-        <a id="modal-map-link" href="#" target="_blank" style="display:inline-block; background:#38a169; color:white; padding:6px 14px; border-radius:6px; text-decoration:none; font-size:0.9rem; font-weight:600; margin:10px 0;">📍 在 Google Maps 開啟</a>
-        <h3 style="margin: 12px 0 6px 0; border-top: 1px solid #e2e8f0; padding-top: 12px;">📋 2026 北區完整菜單價目表</h3>
-        <table class="menu-table">
-            <thead>
-                <tr><th>系列</th><th>飲品名稱</th><th>中杯 (M)</th><th>大杯 (L)</th><th>備註</th></tr>
-            </thead>
-            <tbody id="modal-menu-body"></tbody>
+<div id="menu-modal" class="modal-bg" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+        <button class="modal-x" onclick="closeModal()">&times;</button>
+        <h2 id="m-name" style="margin: 0 0 8px 0;"></h2>
+        <p id="m-info" style="margin: 0 0 12px 0; color: #4a5568; font-size: 0.92rem;"></p>
+        <a id="m-map" href="#" target="_blank" style="display:inline-block; background:#38a169; color:white; padding:6px 14px; border-radius:8px; text-decoration:none; font-size:0.88rem; font-weight:600;">📍 開啟 Google Maps 導航</a>
+        <h4 style="margin: 16px 0 6px 0; border-top: 1px solid #e2e8f0; padding-top: 12px;">📋 2026 北區完整價目表</h4>
+        <table>
+            <thead><tr><th>系列</th><th>飲品名稱</th><th>中杯</th><th>大杯</th><th>備註</th></tr></thead>
+            <tbody id="m-tbody"></tbody>
         </table>
     </div>
 </div>
 
 <script>
-    // 5 道心理測驗題庫與對應的後端篩選參數
     const questions = [
         {
-            text: "剛從山上下課或走出校門，你現在願意走多遠去買飲料？",
+            text: "剛從山上百年樓衝下來，你現在對「走路買飲料」的容忍度是？",
             options: [
-                { emoji: "🦥", label: "一步都不想多走，越近越好（150 公尺內）", params: { max_distance_km: 0.15 }, trait: "極簡懶人" },
-                { emoji: "🚶", label: "指南路上順路走一下都行（250 公尺內）", params: { max_distance_km: 0.25 }, trait: "隨性漫步" },
-                { emoji: "🏃", label: "為了好喝的飲料，多走幾步完全沒問題！", params: { max_distance_km: 1.0 }, trait: "美食獵人" }
+                { icon: "🦥", label: "腿已廢，校門口 150 公尺內解決，多走一步都算輸", params: { max_distance_km: 0.15 }, tag: "校門口地縛靈" },
+                { icon: "🚶", label: "指南路上順便逛一下，250 公尺內都算順路", params: { max_distance_km: 0.25 }, tag: "指南路散步家" },
+                { icon: "🏃", label: "只要好喝，走到指南路二段尾端也甘之如飴！", params: { max_distance_km: 1.0 }, tag: "手搖飲朝聖者" }
             ]
         },
         {
-            text: "閉上眼睛想像現在喝到第一口飲料，你最渴望哪種療癒感？",
+            text: "剛被教授點名或看到期末分組名單，你現在需要哪種口味拯救靈魂？",
             options: [
-                { emoji: "🍃", label: "清爽回甘的無糖純茶，解膩又沒負擔", params: { preferences: ["無糖友善"] }, persona: ["茶韻鑑賞家", "追求純粹茶香與回甘，不被多餘糖分干擾的質感派。"] },
-                { emoji: "🍋", label: "酸酸甜甜的水果茶，感覺充滿維他命 C", params: { preferences: ["水果"] }, persona: ["陽光果漾派", "需要一點酸甜果香喚醒味蕾與好心情的活力派。"] },
-                { emoji: "🧋", label: "珍珠、茶凍、小芋圓！嘴巴一定要咬到東西", params: { preferences: ["珍珠有料"] }, persona: ["靈魂咀嚼控", "飲料沒有配料就像失去了靈魂，靠咀嚼釋放壓力的療癒派。"] },
-                { emoji: "🥛", label: "濃郁鮮奶茶或厚實芝士奶蓋，給心靈滿滿能量", params: { preferences: ["鮮奶系列", "芝士奶蓋"] }, persona: ["濃厚系享樂家", "偏愛醇厚奶香與綿密口感，懂得用甜美犒賞自己的生活家。"] }
+                { icon: "🍃", label: "無糖純茶！需要回甘茶香讓我冷靜思考人生", params: { preferences: ["無糖友善"] }, persona: ["茶韻哲學家", "在紛擾的報告與考試中，依然堅持純粹茶香與無糖清爽的清醒派。"] },
+                { icon: "🍋", label: "酸甜水果茶！用維他命 C 幫大腦重新開機", params: { preferences: ["水果"] }, persona: ["果漾活力派", "自帶陽光濾鏡，喜歡酸甜果香喚醒味蕾與好心情的行動派。"] },
+                { icon: "🧋", label: "珍珠、茶凍、小芋圓！我要瘋狂咀嚼發洩壓力", params: { preferences: ["珍珠有料"] }, persona: ["狂熱咀嚼控", "沒有配料的飲料就像沒有靈魂，靠嚼勁療癒一切疲憊的感官派。"] },
+                { icon: "🧀", label: "濃郁鮮奶茶或厚實芝士奶蓋，給心靈滿滿熱量抱抱", params: { preferences: ["鮮奶系列", "芝士奶蓋"] }, persona: ["濃厚系療癒師", "深諳「熱量即快樂」的真理，用醇厚奶香犒賞自己的享受派。"] }
             ]
         },
         {
-            text: "今天晚上的行程或睡眠計畫是什麼？",
+            text: "今晚的熬夜指數有多高？",
             options: [
-                { emoji: "😴", label: "今晚想早點睡，絕對不能攝取咖啡因！", params: { preferences: ["無咖啡因"] }, trait: "好眠守護者" },
-                { emoji: "☕", label: "還有報告要趕，來點咖啡因或濃茶提神吧", params: { preferences: ["咖啡"] }, trait: "深夜肝帝" },
-                { emoji: "😎", label: "沒在怕的，有咖啡因或無咖啡因都可以", params: {}, trait: "百無禁忌" }
+                { icon: "😴", label: "今晚要當乖寶寶早睡，絕對不能碰咖啡因！", params: { preferences: ["無咖啡因"] }, tag: "好眠守護者" },
+                { icon: "🔥", label: "今晚要跟報告決一死戰，給我咖啡或濃茶提神！", params: { preferences: ["咖啡"] }, tag: "總圖戰神" },
+                { icon: "😎", label: "體質百無禁忌，有沒有咖啡因都隨緣", params: {}, tag: "佛系飲茶人" }
             ]
         },
         {
-            text: "打開錢包看一眼，今天的飲料預算策略是？",
+            text: "偷看一眼銀行餘額，今天的消費哲學是？",
             options: [
-                { emoji: "🪙", label: "月底精打細算，單杯 50 元以內解決！", params: { max_drink_price: 50 }, trait: "精算大師" },
-                { emoji: "💵", label: "正常發揮，單杯 65 元左右最剛好", params: { max_drink_price: 65 }, trait: "務實生活家" },
-                { emoji: "💳", label: "今天心情好，價格不設限、想喝什麼就點！", params: {}, trait: "財富自由" }
+                { icon: "🪙", label: "月底吃土警報！單杯 50 元以內是最後的尊嚴", params: { max_drink_price: 50 }, tag: "精算省錢王" },
+                { icon: "💵", label: "正常發揮，65 元左右的小確幸剛剛好", params: { max_drink_price: 65 }, tag: "務實生活家" },
+                { icon: "👑", label: "今天我最大！預算無上限，想喝什麼就點", params: {}, tag: "財富自由人" }
             ]
         },
         {
-            text: "當你在四家名店之間猶豫不決時，你通常怎麼做決定？",
+            text: "面對四家飲料店，你最後一秒會怎麼拍板定案？",
             options: [
-                { emoji: "⭐", label: "看 Google 評論星等，只喝 4.3 星以上的高分店", params: { min_rating: 4.3, sort: "recommend" }, trait: "口碑信賴者" },
-                { emoji: "🧭", label: "綜合距離、評價跟口味契合度，交給演算法推薦", params: { sort: "recommend" }, trait: "數據決策者" },
-                { emoji: "⚡", label: "別管分數了，直接帶我去最近的那一家！", params: { sort: "distance" }, trait: "效率行動派" }
+                { icon: "⭐", label: "相信群眾智慧，只選 Google 4.3 星以上的高分名店", params: { min_rating: 4.3, sort: "recommend" }, tag: "口碑信賴者" },
+                { icon: "🤖", label: "綜合距離、評價跟口味契合度，交給大數據精準配對", params: { sort: "recommend" }, tag: "數據決策者" },
+                { icon: "⚡", label: "快渴死了別廢話，直接帶我去最近的那一家！", params: { sort: "distance" }, tag: "效率行動派" }
             ]
         }
     ];
 
-    let currentStep = 0;
-    let userAnswers = [];
+    let step = 0;
+    let answers = [];
 
     function startQuiz() {
-        document.getElementById("start-screen").classList.add("hidden");
-        document.getElementById("quiz-screen").classList.remove("hidden");
-        currentStep = 0;
-        userAnswers = [];
-        renderQuestion();
+        document.getElementById("view-start").classList.add("hidden");
+        document.getElementById("view-quiz").classList.remove("hidden");
+        step = 0;
+        answers = [];
+        renderStep();
     }
 
-    function renderQuestion() {
-        const q = questions[currentStep];
-        document.getElementById("step-label").innerText = `QUESTION ${currentStep + 1} / ${questions.length}`;
-        document.getElementById("question-text").innerText = q.text;
-        document.getElementById("progress-fill").style.width = `${((currentStep + 1) / questions.length) * 100}%`;
-        document.getElementById("prev-btn").style.visibility = currentStep === 0 ? "hidden" : "visible";
+    function renderStep() {
+        const q = questions[step];
+        document.getElementById("q-badge").innerText = `QUESTION ${step + 1} OF ${questions.length}`;
+        document.getElementById("q-title").innerText = q.text;
+        document.getElementById("progress-bar").style.width = `${((step + 1) / questions.length) * 100}%`;
+        document.getElementById("btn-back").style.visibility = step === 0 ? "hidden" : "visible";
 
-        const optionsEl = document.getElementById("options-list");
-        optionsEl.innerHTML = "";
-
-        q.options.forEach((opt, idx) => {
+        const wrap = document.getElementById("options-wrap");
+        wrap.innerHTML = "";
+        q.options.forEach((opt, i) => {
             const btn = document.createElement("button");
-            btn.className = "option-btn";
-            btn.innerHTML = `<span class="option-emoji">${opt.emoji}</span><span>${opt.label}</span>`;
-            btn.onclick = () => selectOption(idx);
-            optionsEl.appendChild(btn);
+            btn.className = "opt-card";
+            btn.innerHTML = `<span class="opt-icon">${opt.icon}</span><span>${opt.label}</span>`;
+            btn.onclick = () => chooseOption(i);
+            wrap.appendChild(btn);
         });
     }
 
-    function selectOption(optionIdx) {
-        userAnswers[currentStep] = questions[currentStep].options[optionIdx];
-        if (currentStep < questions.length - 1) {
-            currentStep++;
-            renderQuestion();
+    function chooseOption(idx) {
+        answers[step] = questions[step].options[idx];
+        if (step < questions.length - 1) {
+            step++;
+            renderStep();
         } else {
-            finishQuiz();
+            showResult();
         }
     }
 
-    function prevQuestion() {
-        if (currentStep > 0) {
-            currentStep--;
-            renderQuestion();
+    function goBack() {
+        if (step > 0) {
+            step--;
+            renderStep();
         }
     }
 
-    async function finishQuiz() {
-        document.getElementById("quiz-screen").classList.add("hidden");
-        document.getElementById("result-screen").classList.remove("hidden");
+    async function showResult() {
+        document.getElementById("view-quiz").classList.add("hidden");
+        document.getElementById("view-result").classList.remove("hidden");
 
-        // 組合測驗結果成為 API 查詢參數
-        const queryParams = new URLSearchParams();
-        let allPrefs = [];
-        let personaTitle = "全能手搖飲探索家";
+        const query = new URLSearchParams();
+        let prefs = [];
+        let personaName = "全能手搖探索家";
         let personaDesc = "懂得在預算與美味之間取得完美平衡的政大人。";
 
-        userAnswers.forEach(ans => {
-            if (ans.persona) {
-                personaTitle = ans.persona[0];
-                personaDesc = ans.persona[1];
+        answers.forEach(a => {
+            if (a.persona) {
+                personaName = a.persona[0];
+                personaDesc = a.persona[1];
             }
-            if (ans.params.max_distance_km) queryParams.set("max_distance_km", ans.params.max_distance_km);
-            if (ans.params.max_drink_price) queryParams.set("max_drink_price", ans.params.max_drink_price);
-            if (ans.params.min_rating) queryParams.set("min_rating", ans.params.min_rating);
-            if (ans.params.sort) queryParams.set("sort", ans.params.sort);
-            if (ans.params.preferences) {
-                allPrefs.push(...ans.params.preferences);
-            }
+            if (a.params.max_distance_km) query.set("max_distance_km", a.params.max_distance_km);
+            if (a.params.max_drink_price) query.set("max_drink_price", a.params.max_drink_price);
+            if (a.params.min_rating) query.set("min_rating", a.params.min_rating);
+            if (a.params.sort) query.set("sort", a.params.sort);
+            if (a.params.preferences) prefs.push(...a.params.preferences);
         });
 
-        // 加上輔助人格標籤
-        const traits = userAnswers.filter(a => a.trait).map(a => a.trait);
-        document.getElementById("persona-title").innerText = `「${traits[0]} × ${personaTitle}」`;
-        document.getElementById("persona-desc").innerText = personaDesc;
+        document.getElementById("res-persona").innerText = `「${answers[0].tag} × ${personaName}」`;
+        document.getElementById("res-desc").innerText = personaDesc;
 
-        // 去除重複的偏好標籤並加入參數
-        [...new Set(allPrefs)].forEach(p => queryParams.append("preferences", p));
+        [...new Set(prefs)].forEach(p => query.append("preferences", p));
 
-        // 呼叫原本的後端 API
-        let response = await fetch(`/api/stores?${queryParams.toString()}`);
-        let data = await response.json();
+        let res = await fetch(`/api/stores?${query.toString()}`);
+        let data = await res.json();
 
-        // 若條件太嚴格導致 0 筆結果，自動放寬距離與評價限制再查一次（確保測驗一定有推薦結果）
         if (!data.stores || data.stores.length === 0) {
-            queryParams.delete("max_distance_km");
-            queryParams.delete("min_rating");
-            response = await fetch(`/api/stores?${queryParams.toString()}`);
-            data = await response.json();
+            query.delete("max_distance_km");
+            query.delete("min_rating");
+            res = await fetch(`/api/stores?${query.toString()}`);
+            data = await res.json();
         }
-
-        renderResults(data.stores);
+        renderStores(data.stores);
     }
 
-    function renderResults(stores) {
-        const listEl = document.getElementById("result-list");
-        listEl.innerHTML = "";
-
+    function renderStores(stores) {
+        const box = document.getElementById("res-stores");
+        box.innerHTML = "";
         if (!stores || stores.length === 0) {
-            listEl.innerHTML = `<p style="text-align:center; color:#718096;">條件太嚴苛啦！沒有符合預算的飲品，請重新測驗放寬預算。</p>`;
+            box.innerHTML = `<p style="text-align:center; color:#718096;">沒有符合這個預算的飲品，建議重新測驗放寬預算喔！</p>`;
             return;
         }
-
-        stores.forEach((store, idx) => {
-            const card = document.createElement("div");
-            card.className = "store-card";
-            card.onclick = () => openStoreDetail(store.store_id);
-
-            const rankLabel = idx === 0 ? "🏆 命定首選" : `推薦第 ${idx + 1} 名`;
-            const drinksText = store.recommended_drinks && store.recommended_drinks.length > 0
-                ? `<div class="drink-highlight">🍹 <strong>為你挑選的專屬飲品：</strong>${store.recommended_drinks.join("、")}</div>`
-                : "";
-
-            card.innerHTML = `
-                <span class="rank-tag">${rankLabel}（契合度 ${Math.round(store.score * 100)}%）</span>
-                <div class="store-header">
-                    <h3 class="store-name">${store.name}</h3>
-                    <span style="font-size:0.85rem; color:#2b6cb0; font-weight:600;">${store.category}主打</span>
+        stores.forEach((s, idx) => {
+            const div = document.createElement("div");
+            div.className = "store-item";
+            div.onclick = () => openMenu(s.store_id);
+            const rankText = idx === 0 ? "🏆 命定第一名" : `推薦第 ${idx + 1} 名`;
+            const drinksHtml = s.recommended_drinks && s.recommended_drinks.length > 0
+                ? `<div class="drink-box">🍹 <strong>專屬推薦飲品：</strong>${s.recommended_drinks.join("、")}</div>` : "";
+            div.innerHTML = `
+                <span class="badge-rank">${rankText}（契合度 ${Math.round(s.score * 100)}%）</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <strong style="font-size:1.2rem;">${s.name}</strong>
+                    <span style="color:#2b6cb0; font-weight:600; font-size:0.88rem;">${s.category}主打</span>
                 </div>
-                <div class="store-meta">
-                    ⭐ <strong>${store.rating}</strong> (${store.review_count} 則) ｜ 🚶 距離政大校門口 <strong>${store.distance_km} 公里</strong>
+                <div style="color:#4a5568; font-size:0.9rem; margin-top:6px;">
+                    ⭐ <strong>${s.rating}</strong> (${s.review_count} 則) ｜ 🚶 距離政大校門口 <strong>${s.distance_km} 公里</strong>
                 </div>
-                ${drinksText}
-                <div class="recommend-reason">💡 <strong>推薦原因：</strong>${store.recommend_reason}</div>
+                ${drinksHtml}
+                <div class="reason-box">💡 <strong>推薦原因：</strong>${s.recommend_reason}</div>
             `;
-            listEl.appendChild(card);
+            box.appendChild(div);
         });
     }
 
-    async function openStoreDetail(storeId) {
-        const response = await fetch(`/api/stores/${storeId}`);
-        const store = await response.json();
-
-        document.getElementById("modal-title").innerText = store.name;
-        document.getElementById("modal-address").innerText = `🏠 地址：${store.address}`;
-        document.getElementById("modal-stats").innerText = `⭐ 評分：${store.rating} ｜ 大杯均價：$${store.avg_price_l} ｜ 距離：${store.distance_km} km`;
-        document.getElementById("modal-map-link").href = store.google_maps_url;
-
-        const tbody = document.getElementById("modal-menu-body");
-        tbody.innerHTML = store.menu.map(item => `
+    async function openMenu(storeId) {
+        const res = await fetch(`/api/stores/${storeId}`);
+        const s = await res.json();
+        document.getElementById("m-name").innerText = s.name;
+        document.getElementById("m-info").innerText = `🏠 ${s.address} ｜ ⭐ ${s.rating}`;
+        document.getElementById("m-map").href = s.google_maps_url;
+        document.getElementById("m-tbody").innerHTML = s.menu.map(m => `
             <tr>
-                <td>${item.series}</td>
-                <td><strong>${item.drink_name}</strong></td>
-                <td>${item.price_m ? "$" + item.price_m : "-"}</td>
-                <td>${item.price_l ? "$" + item.price_l : "-"}</td>
-                <td style="color:#718096; font-size:0.82rem;">${item.note || ""}</td>
+                <td>${m.series}</td>
+                <td><strong>${m.drink_name}</strong></td>
+                <td>${m.price_m ? "$" + m.price_m : "-"}</td>
+                <td>${m.price_l ? "$" + m.price_l : "-"}</td>
+                <td style="color:#718096; font-size:0.82rem;">${m.note || ""}</td>
             </tr>
         `).join("");
-
-        document.getElementById("detail-modal").style.display = "flex";
+        document.getElementById("menu-modal").style.display = "flex";
     }
 
-    function closeModal() {
-        document.getElementById("detail-modal").style.display = "none";
-    }
-
-    function restartQuiz() {
-        document.getElementById("result-screen").classList.add("hidden");
-        document.getElementById("start-screen").classList.remove("hidden");
+    function closeModal() { document.getElementById("menu-modal").style.display = "none"; }
+    function restart() {
+        document.getElementById("view-result").classList.add("hidden");
+        document.getElementById("view-start").classList.remove("hidden");
     }
 </script>
 

@@ -1,6 +1,0 @@
-cat << 'EOF' > requirements.txt
-fastapi
-uvicorn
-pandas
-openpyxl
-EOF
